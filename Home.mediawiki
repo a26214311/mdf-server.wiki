@@ -1,0 +1,17 @@
+join room
+ ws://localhost/join/roomid001
+params:
+ roomid001 : string,roomID one room contains up to 2 users
+returns:
+ {r:128} room is full,and the websocket closes automatically
+
+
+send message:
+ direct send by websocket
+returns
+ {r:102} this room has only one user,
+ [the message you send] shows that you have succeeded send message to the other user in this room
+
+on close
+ if the other user in this room closed the socket,the server will close the socket of this room directly
+ 
