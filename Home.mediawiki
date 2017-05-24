@@ -1,4 +1,4 @@
-join room
+==join room==
  ws://localhost/join/roomid001
 params:
  roomid001 : string,roomID one room contains up to 2 users
@@ -16,7 +16,7 @@ on close
  if the other user in this room closed the socket,the server will close the socket of this room directly
 
 
-get room list:
+==get room list==
  http://124.65.37.154:3333/rooms
 returns:
  {"111":2,"1113432":1}
