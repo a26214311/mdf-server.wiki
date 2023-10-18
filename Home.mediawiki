@@ -1,25 +1,41 @@
-==join room==
- ws://localhost/join/roomid001
-params:
- roomid001 : string,roomID one room contains up to 2 users
-returns:
- {r:128} room is full,and the websocket closes automatically
-
-
-send message:
- direct send by websocket
-returns
- {r:102} this room has only one user,
- [the message you send] shows that you have succeeded send message to the other user in this room
-
-on close
- if the other user in this room closed the socket,the server will close the socket of this room directly
-
-
-==get room list==
- http://124.65.37.154:3333/rooms
-returns:
- {"111":2,"1113432":1}
+==login/register==
+GET
+ http://localhost:30066/login?username=111&password=222
+PARAM
+ 用户名
+ 密码
+RETURN
+ {"result":0,"id":1240,"info":"234234"}（成功）
+ result0表示成功
+ id为用户id
+ info为用户资料
+ {"result":2} reuslt为2表示密码错误
+其他
+ 如果没有这个用户名，则会自动创建用户
+==upload info==
+GET 
+ http://localhost:30066/uploadinfo?id=1240&info=234234
+ http://localhost:30066/uploadinfo?id=1240&info=get
+PARAM
+ id:用户id
+ info:卡组信息等，自定义，字符串
+ info=get【固定为这个字符串】时表示获取当前info配置
+RETURN
+ {"result":0,"d":"234234"}
+==进入房间==
+ ws://localhost:30066/join/room1/1239
+PARAM
+ room1为roomid，自定义字符串
+ 1239为userid
+第一个人进入房间时，第一个人收到消息
+ {"result":0,"join":"room1"}
+ 表示成功进入房间
+第二个进人进入房间时
+ 第一个进入房间的人收到 {"result":0,"msg":"join","id":"1237"}      表示1237进入了房间
+ 第二个进入房间的人收到 {"result":0,"join":"124","otherid":"1239"} 表示1239已经在这个房间里，你是第二个进入的
+==发消息==
+ websocket直接发，发完双方都能收到
+ 
 
 
 
